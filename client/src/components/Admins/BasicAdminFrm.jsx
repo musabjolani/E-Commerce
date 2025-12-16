@@ -15,7 +15,13 @@ const BasicAdminFrm = () => {
 
   const Pages = ["Categories", "Products", "Customers", "Statistics"];
   return (
-    <>
+    <Box
+      sx={{
+        p: 3,
+        ml: 3,
+        borderRadius: 2,
+      }}
+    >
       <Box sx={{ borderBottom: 1, borderColor: "divider", mb: 2 }}>
         <nav>
           {Pages.map((page, index) => (
@@ -44,7 +50,7 @@ const BasicAdminFrm = () => {
       <Box sx={{ mt: 2 }}>
         <Outlet />
       </Box>
-    </>
+    </Box>
   );
 };
 

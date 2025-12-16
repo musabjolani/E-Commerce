@@ -8,11 +8,12 @@ import { teal } from "@mui/material/colors";
 import CssBaseline from "@mui/material/CssBaseline";
 import BasicAdminFrm from "./components/Admins/BasicAdminFrm";
 import Categories from "./components/Admins/Categories";
+import Products from "./components/Admins/Products";
 
 const darkTheme = createTheme({
   palette: {
     mode: "light",
-    secondary: { main: "#44dbceff" },
+    secondary: { main: teal[100], light: teal[50] },
   },
 });
 
@@ -25,7 +26,7 @@ function App() {
           <Route path="/registration" element={<Registration />} />
           <Route path="/admin" element={<BasicAdminFrm />}>
             <Route path="categories" element={<Categories />} />
-            <Route path="products" element={<div>Products</div>} />
+            <Route path="products" element={<Products />} />
             <Route path="customers" element={<div>Customers</div>} />
             <Route path="statistics" element={<div>Statistics</div>} />
           </Route>{" "}
