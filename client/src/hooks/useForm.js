@@ -40,6 +40,7 @@ const useForm = (model, validationSchema) => {
     resetForm,
     submitAttempted,
     setSubmitAttempted,
+    setValues,
   };
 };
 

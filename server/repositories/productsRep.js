@@ -1,10 +1,10 @@
 const product = require("../models/product");
 
 const getAllProducts = async () => {
-  return await product.find().populate("category").populate("users");
+  return await product.find().populate("category");
 };
 const getProductById = async (id) => {
-  return await product.findById(id).populate("category").populate("users");
+  return await product.findById(id).populate("category");
 };
 const addProduct = async (productData) => {
   const newProduct = new product(productData);

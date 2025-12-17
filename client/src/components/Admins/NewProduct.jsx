@@ -24,7 +24,6 @@ const NewProduct = () => {
     price: "",
     category: "-1",
     imageUrl: "",
-    users: [],
   };
 
   const {

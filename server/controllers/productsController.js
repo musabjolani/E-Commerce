@@ -18,6 +18,20 @@ router.get("/", async (req, res) => {
   }
 });
 
+// GET product by ID
+router.get("/:id", async (req, res) => {
+  try {
+    const result = await productService.getProductById(req.params.id);
+    const status = result.success ? 200 : 400;
+    return res.status(status).json(result);
+  } catch (error) {
+    console.error("GET product by ID error:", error);
+    return res
+      .status(500)
+      .json(createResponse(false, null, "Internal server error"));
+  }
+});
+
 // POST new product
 router.post("/", async (req, res) => {
   try {
