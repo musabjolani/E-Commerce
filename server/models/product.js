@@ -11,9 +11,6 @@ const productSchema = mongoose.Schema(
       required: true,
     },
     imageUrl: { type: String, required: true },
-    users: [
-      { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
-    ],
   },
   { versionKey: false }
 );

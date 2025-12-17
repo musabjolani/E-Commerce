@@ -15,6 +15,7 @@ import { addData, getAll, updateData } from "../../../utils/dbUtils";
 
 const Products = () => {
   const [categories, setCategories] = useState([]);
+  const [products, setProducts] = useState([]);
   const initialValues = {
     title: "",
     description: "",
@@ -43,6 +44,17 @@ const Products = () => {
     resetForm,
   } = useForm(initialValues, "productsSchema");
 
+  const getAllProducts = async () => {
+    try {
+      const response = await getAll("api/products");
+      setProducts(response?.data ?? response ?? []);
+      console.log("Products loaded:", response);
+      // You can set products to state if needed
+    } catch (err) {
+      console.error("Failed to load products:", err);
+    }
+  };
+
   const getAllCategories = async () => {
     try {
       const response = await getAll("api/categories");
@@ -56,6 +68,7 @@ const Products = () => {
 
   useEffect(() => {
     getAllCategories();
+    getAllProducts();
   }, []);
 
   // Use handleChange via synthetic event so useForm stays single source of truth

@@ -9,6 +9,7 @@ import CssBaseline from "@mui/material/CssBaseline";
 import BasicAdminFrm from "./components/Admins/BasicAdminFrm";
 import Categories from "./components/Admins/Categories";
 import Products from "./components/Admins/Products";
+import NewProduct from "./components/Admins/NewProduct";
 
 const darkTheme = createTheme({
   palette: {
@@ -27,6 +28,7 @@ function App() {
           <Route path="/admin" element={<BasicAdminFrm />}>
             <Route path="categories" element={<Categories />} />
             <Route path="products" element={<Products />} />
+            <Route path="products/newproduct" element={<NewProduct />} />
             <Route path="customers" element={<div>Customers</div>} />
             <Route path="statistics" element={<div>Statistics</div>} />
           </Route>{" "}
