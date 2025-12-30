@@ -44,6 +44,7 @@ const Product = (param) => {
     handleChange,
     handleBlur,
     submitAttempted,
+    setSubmitAttempted,
     resetForm,
     setValues,
   } = useForm(initialValues, "productsSchema");
@@ -95,13 +96,13 @@ const Product = (param) => {
     try {
       setSubmitAttempted(true);
       if (Object.keys(errors).length > 0 || values.category === "-1") {
-        setErrorAlert("Please fix validation errors before submitting.");
+        console.log("errors:", errors);
+
+        //setErrorAlert("Please fix validation errors before submitting.");
         return;
       }
-      const result = await updateData("api/products", productId, values);
+      const result = await updateData("api/products", product._id, values);
       console.log("Save product result:", result);
-      // on success reset form (optional)
-      resetForm();
     } catch (err) {
       console.error("Failed to save product:", err);
     }

@@ -17,6 +17,7 @@ const schemas = {
     name: Joi.string().min(1).max(50).required().label("Category Name"),
   }),
   productsSchema: Joi.object({
+    _id: Joi.string().label("ID"),
     title: Joi.string().min(1).max(100).required().label("Title"),
     description: Joi.string().min(1).max(500).required().label("Description"),
     price: Joi.number().positive().precision(2).required().label("Price"),
